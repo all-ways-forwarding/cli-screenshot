@@ -1,6 +1,6 @@
 {
   "name": "cli-screenshot",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "main": "screenshot.js",
   "license": "MIT",
   "private": true,
