@@ -5,8 +5,13 @@ const {execSync} = require('child_process');
 async function getScreenshot(url, type, quality, fullPage, landscape = false, margin) {
 
     if (process.env.APP_ENV !== 'local') {
-        var browser = await puppeteer.connect({browserWSEndpoint: `wss://production-sfo.browserless.io?token=${process.env.BROWSERLESS_TOKEN}`});
+        try {
+            var browser = await puppeteer.connect({browserWSEndpoint: `wss://production-sfo.browserless.io?token=${process.env.BROWSERLESS_TOKEN}`});
+        } catch (error) {
+            if (!process.env.SCREENSHOT_BACKUP_HOST) throw error;
 
+            var browser = await puppeteer.connect({browserWSEndpoint: `ws://${process.env.SCREENSHOT_BACKUP_HOST}/?token=${process.env.SCREENSHOT_BACKUP_TOKEN}`});
+        }
     } else {
         const executablePath = execSync('which google-chrome');
         var browser = await puppeteer.launch({
